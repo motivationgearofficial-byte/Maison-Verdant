@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maison Verdant — Fine Jewellery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<style>
+:root{color-scheme:light;--bg:#FAF8F5;--lin:#F2ECE4;--fo:#132620;--gold:#B08944;--st:#646E68;--bd:#E5DFD5;--an:#132620;--on:#FAF8F5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E1B17;--lin:#17271F;--fo:#EFE9DE;--gold:#C9A25C;--st:#9AA69F;--bd:#2A3B33;--an:#0A1411;--on:#EFE9DE}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E1B17;--lin:#17271F;--fo:#EFE9DE;--gold:#C9A25C;--st:#9AA69F;--bd:#2A3B33;--an:#0A1411;--on:#EFE9DE}
+html{scroll-behavior:smooth;scroll-padding-top:170px}
+body{background:var(--bg);color:var(--fo);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sf{font-family:'Cormorant Garamond',Georgia,serif}
+.bgl{background:var(--lin)}.bga{background:var(--an);color:var(--on)}.st{color:var(--st)}.gd{color:var(--gold)}.bd{border:1px solid var(--bd)}
+.btn{background:var(--gold);color:#132620;padding:.85rem 1.6rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;transition:filter .3s}.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.5}
+.btn2{border:1px solid currentColor;padding:.85rem 1.6rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;transition:opacity .3s}.btn2:hover{opacity:.7}
+.pill{border:1px solid var(--bd);padding:.45rem .95rem;font-size:.75rem;transition:all .25s}.pill:hover{border-color:var(--gold)}.pill.on{background:var(--an);color:var(--on);border-color:var(--an)}
+.inp{width:100%;background:var(--bg);border:1px solid var(--bd);padding:.65rem .8rem;font-size:.85rem;color:var(--fo);outline:none}.inp:focus{border-color:var(--gold)}
+.card{background:var(--lin);transition:transform .5s}.card img,.card svg{transition:transform .7s}.card:hover img,.card:hover svg{transform:scale(1.06)}
+.lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--st)}
+.fade{animation:f .35s ease both}@keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide{animation:s .4s cubic-bezier(.2,.7,.2,1) both}@keyframes s{from{transform:translateX(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const {useState,useMemo,useEffect}=React;
+const html=htm.bind(React.createElement);
+const $=n=>'$'+n.toLocaleString('en-US');
+const M={'18k Yellow Gold':{c:['#F3DC9A','#C9A04A'],m:1},'18k Rose Gold':{c:['#F2C9B8','#C98B76'],m:1.03},'Platinum':{c:['#F7F8F9','#A9B1B6'],m:1.18}};
+const ALL=Object.keys(M),NR=['18k Yellow Gold','Platinum'];
+const CA={'0.50':-1000,'0.75':0,'1.00':2200};
+const HERO_IMG='https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=85';
+const ATELIER_IMGS=[
+ 'https://images.unsplash.com/photo-1589128777073-263566ae5e4d?auto=format&fit=crop&w=900&q=85',
+ 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85',
+ 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=900&q=85'
+];
+const P=[
+{id:1,name:'Verdure Solitaire',cat:'Rings',base:4200,st:'#E4F0F5',img:'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85',mat:'Round brilliant diamond, G / VS1',spec:['0.75 ct round brilliant diamond · IGI graded','Six-prong cathedral setting','Cut: Excellent · Clarity: VS1 · Colour: G'],metals:ALL},
+{id:2,name:'Aurelia Emerald',cat:'Rings',base:5600,st:'#1F8A62',img:'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85',mat:'Colombian-style emerald, pavé band',spec:['Emerald-cut emerald, traceable origin','Pavé diamond shoulders, 0.18 ct total','Four-claw bezel-guard setting'],metals:NR},
+{id:3,name:'Fern Halo',v:'halo',cat:'Rings',base:3800,st:'#3E5FB0',img:'https://images.unsplash.com/photo-1598560917505-59a3ad559071?auto=format&fit=crop&w=900&q=85',mat:'Ceylon sapphire, diamond halo',spec:['Cushion sapphire, untreated-report available','Diamond halo, 0.22 ct total','Hand-finished milgrain edge'],metals:ALL},
+{id:4,name:'Lumière Pendant',cat:'Necklaces',base:2900,st:'#E4F0F5',img:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85',mat:'Bezel diamond on fine cable chain',spec:['0.40 ct round diamond · G / VS2','Bezel setting, secure screw-back clasp','Adjustable cable chain'],metals:ALL},
+{id:5,name:'Sylvan Emerald',cat:'Necklaces',base:3400,st:'#1F8A62',img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85',mat:'Pear emerald with diamond bail',spec:['Pear-cut emerald, 0.90 ct','Diamond-set bail, 0.06 ct','Lobster clasp with safety catch'],metals:NR},
+{id:6,name:'Dew Drop Earrings',cat:'Earrings',base:2400,st:'#E4F0F5',img:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85',mat:'Pear diamond drops, post & scroll',spec:['Pair of 0.30 ct pear diamonds · G / VS','Friction-scroll secure backs','Hypoallergenic solid posts'],metals:ALL},
+{id:7,name:'Moss Studs',cat:'Earrings',base:1800,st:'#1F8A62',img:'https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=900&q=85',mat:'Round emerald studs, four-claw',spec:['Pair of 0.50 ct round emeralds','Four-claw martini setting','Screw-back security posts'],metals:NR},
+{id:8,name:'Eden Tennis Bracelet',cat:'Bracelets',base:6900,st:'#E4F0F5',img:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85',mat:'Line of graded diamonds, box clasp',spec:['3.00 ct total diamonds · F–G / VS','Four-prong individually set stones','Box clasp with figure-eight safety'],metals:['18k Yellow Gold','Platinum']},
+{id:9,name:'Cordon Ruby Bangle',v:'bangle',cat:'Bracelets',base:3100,st:'#B3263E',img:'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85',mat:'Slim bangle with ruby accents',spec:['Five 0.12 ct rubies, heat-only treatment','Hinged oval bangle, flush settings','Interior hallmark and maker mark'],metals:ALL},
+{id:10,name:'Rosalind Eternity',cat:'Rings',base:3300,st:'#E4F0F5',v:'band',img:'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=900&q=85',mat:'Full eternity band, pavé diamonds',spec:['1.20 ct total round diamonds · G / VS','Shared-prong full eternity setting','Comfort-fit interior'],metals:ALL},
+{id:11,name:'Marais Signet',cat:'Rings',base:1900,st:'#E4F0F5',v:'signet',img:'https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?auto=format&fit=crop&w=900&q=85',mat:'Oval signet, hand-engraved face',spec:['Solid cast oval face, 14 × 11 mm','Hand-finished high polish','Engraving-ready: add initials below'],metals:ALL},
+{id:12,name:'Clover Pendant',cat:'Necklaces',base:2200,st:'#E4F0F5',v:'clover',img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85',mat:'Four-stone diamond clover on cable chain',spec:['Four 0.10 ct diamonds · G / VS','Open-back settings for brilliance','Adjustable cable chain'],metals:ALL},
+{id:13,name:'Isolde Pearl Strand',cat:'Necklaces',base:4100,st:'#F4EEE6',v:'pearl',img:'https://images.unsplash.com/photo-1608042314453-ae338d80c427?auto=format&fit=crop&w=900&q=85',mat:'Akoya pearls, hand-knotted on silk',spec:['7.5 mm Akoya cultured pearls, AAA lustre','Hand-knotted on silk with solid gold clasp','Matched pearl by pearl'],metals:NR},
+{id:14,name:'Orbit Hoops',cat:'Earrings',base:1500,st:'#E4F0F5',v:'hoop',img:'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85',mat:'Polished solid-gold hoops, 24 mm',spec:['Solid 18k tube, never hollow-plated','Hinged click closure','24 mm diameter'],metals:ALL},
+{id:15,name:'Celeste Chandeliers',cat:'Earrings',base:5200,st:'#E4F0F5',v:'chandelier',img:'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=900&q=85',mat:'Three-drop diamond chandeliers',spec:['1.80 ct total diamonds · G / VS','Articulated drops, secure post & scroll','Evening length, 48 mm'],metals:NR},
+{id:16,name:'Petal Cuff',cat:'Bracelets',base:2700,st:'#E4F0F5',v:'cuff',img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85',mat:'Sculpted open cuff, polished finish',spec:['Solid 18k, 9 mm width','Flexible open back for easy wear','Hallmarked inside'],metals:ALL},
+{id:17,name:'Atlas Chain Bracelet',cat:'Bracelets',base:1600,st:'#E4F0F5',v:'chain',img:'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85',mat:'Hand-linked cable chain, lobster clasp',spec:['Solid hand-assembled links','Lobster clasp with safety catch','Extension ring included'],metals:ALL},
+{id:18,name:'Elara Sapphire Pendant',cat:'Necklaces',base:3600,st:'#3E5FB0',v:'',img:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85',mat:'Oval sapphire, diamond-set bail',spec:['1.10 ct oval sapphire','Diamond-set bail, 0.05 ct','Lobster clasp with safety catch'],metals:ALL}];
+const price=(p,m,c)=>Math.round((p.base+(p.cat==='Rings'?CA[c||'0.75']:0))*M[m].m/10)*10;
+const REG={'United States':0,'Canada':60,'Europe':85,'Asia-Pacific':110,'Middle East':95};
+const IC={bag:'M6 8h12l1 12H5L6 8zM9 8V7a3 3 0 016 0v1',x:'M6 6l12 12M18 6L6 18',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',check:'M5 12l5 5L19 7',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4',gem:'M6 4h12l4 6-10 11L2 10l4-6zM2 10h20M9 4l3 6 3-6',truck:'M2 6h12v10H2zM14 9h4l3 3v4h-7M6 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z',hammer:'M14 4l6 6-3 3-6-6 3-3zM11 8L3 16l2 2 8-8',plus:'M12 5v14M5 12h14',minus:'M5 12h14',menu:'M4 7h16M4 12h16M4 17h16'};
+const Ic=({n,s=18})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${IC[n]}/></svg>`;
+
+const TONE={
+ '18k Yellow Gold':'sepia(.16) saturate(1.12) brightness(1)',
+ '18k Rose Gold':'sepia(.24) hue-rotate(-16deg) saturate(1.18) brightness(.99)',
+ 'Platinum':'saturate(.22) contrast(1.06) brightness(1.04)'
+};
+function Art({img,alt,metal='18k Yellow Gold',cat='Jewellery'}){
+ const label=alt||(cat+' in '+metal);
+ return html`<div class="relative w-full h-full overflow-hidden bg-[var(--lin)]">
+  <img src=${img} alt=${label} loading="lazy" onError=${e=>{e.currentTarget.onerror=null;e.currentTarget.src='https://placehold.co/900x900/F2ECE4/132620?text='+encodeURIComponent(label)}} style=${{filter:TONE[metal]||'none'}} class="w-full h-full object-cover transition-all duration-700"/>
+  <div class="pointer-events-none absolute inset-0" style=${{background:'radial-gradient(circle at 50% 45%,transparent 58%,rgba(19,38,32,.14) 100%)'}}></div>
+ </div>`;
+}
+
+function Card({p,fm,onOpen}){
+ const [m,setM]=useState(fm==='All Metals'?p.metals[0]:fm);
+ return html`<article class="fade">
+  <div class="card aspect-square cursor-pointer overflow-hidden" onClick=${()=>onOpen(p,m)}><${Art} img=${p.img} alt=${p.name+' in '+m} cat=${p.cat} metal=${m}/></div>
+  <div class="pt-4 flex justify-between gap-3"><div><h3 class="sf text-2xl leading-tight">${p.name}</h3><p class="st text-xs mt-1">${p.mat}</p></div><p class="text-sm font-medium whitespace-nowrap">${$(price(p,m))}</p></div>
+  <div class="flex items-center justify-between mt-3"><div class="flex gap-2" role="group" aria-label="Preview metal">${p.metals.map(x=>html`<button key=${x} title=${x} aria-label=${x} onClick=${()=>setM(x)} class="w-5 h-5 rounded-full" style=${{background:`linear-gradient(135deg,${M[x].c[0]},${M[x].c[1]})`,outline:m===x?'1.5px solid var(--gold)':'1px solid var(--bd)',outlineOffset:'2px'}}></button>`)}</div>
+  <button class="text-xs uppercase tracking-widest gd font-semibold" onClick=${()=>onOpen(p,m)}>Inspect Piece</button></div></article>`;
+}
+
+function Detail({p,m0,onClose,onAdd}){
+ const [m,setM]=useState(m0),[sz,setSz]=useState(p.cat==='Rings'?'US 7':p.cat==='Necklaces'?'18"':p.cat==='Bracelets'?'7"':'—'),[ca,setCa]=useState('0.75'),[en,setEn]=useState('');
+ const sizes=p.cat==='Rings'?['US 5','US 6','US 7','US 8','US 9']:p.cat==='Necklaces'?['16"','18"','20"']:p.cat==='Bracelets'?['6.5"','7"','7.5"']:[];
+ return html`<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-8" style=${{background:'rgba(10,20,17,.6)'}} onClick=${onClose}>
+ <div class="fade bg-[var(--bg)] w-full max-w-4xl max-h-[92vh] overflow-auto grid md:grid-cols-2" role="dialog" aria-modal="true" aria-label=${p.name} onClick=${e=>e.stopPropagation()}>
+  <div class="card relative"><div class="w-full aspect-square"><${Art} img=${p.img} alt=${p.name+' in '+m} cat=${p.cat} metal=${m}/></div><span class="absolute top-4 left-4 text-[10px] tracking-widest uppercase px-3 py-1" style=${{background:'var(--gold)',color:'#132620'}}>${m}</span></div>
+  <div class="p-6 md:p-9 relative">
+   <button class="absolute top-4 right-4" onClick=${onClose} aria-label="Close"><${Ic} n="x"/></button>
+   <p class="lbl">${p.cat}</p><h2 class="sf text-4xl mt-1">${p.name}</h2><p class="sf text-3xl gd mt-2">${$(price(p,m,ca))}</p>
+   <p class="lbl mt-6 mb-2">Metal</p><div class="flex flex-wrap gap-2">${p.metals.map(x=>html`<button key=${x} class=${'pill '+(m===x?'on':'')} onClick=${()=>setM(x)}>${x}</button>`)}</div>
+   ${p.cat==='Rings'&&html`<p class="lbl mt-5 mb-2">Centre stone weight</p><div class="flex gap-2">${Object.keys(CA).map(x=>html`<button key=${x} class=${'pill '+(ca===x?'on':'')} onClick=${()=>setCa(x)}>${x} ct</button>`)}</div>`}
+   ${sizes.length>0&&html`<p class="lbl mt-5 mb-2">${p.cat==='Rings'?'Ring size':p.cat==='Necklaces'?'Chain length':'Bracelet length'}</p><div class="flex flex-wrap gap-2">${sizes.map(x=>html`<button key=${x} class=${'pill '+(sz===x?'on':'')} onClick=${()=>setSz(x)}>${x}</button>`)}</div>`}
+   <p class="lbl mt-5 mb-2">Complimentary engraving <span class="normal-case tracking-normal">(${en.length}/15)</span></p>
+   <input class="inp" maxlength="15" value=${en} onInput=${e=>setEn(e.target.value)} placeholder="E & M · 2026"/>
+   <ul class="mt-6 space-y-2 text-sm st">${p.spec.map(x=>html`<li key=${x} class="flex gap-2"><span class="gd mt-0.5"><${Ic} n="check" s=${14}/></span>${x}</li>`)}<li class="flex gap-2"><span class="gd mt-0.5"><${Ic} n="check" s=${14}/></span>Solid ${m.replace('18k ','18k ')} · hallmarked</li></ul>
+   <button class="btn w-full mt-7" onClick=${()=>onAdd(p,m,sz,ca,en.trim())}>Add to Bag</button>
+   <p class="text-xs st mt-3 text-center">Insured delivery · first resize complimentary · 30-day returns</p>
+  </div></div></div>`;
+}
+
+function Bag({bag,setBag,onClose}){
+ const [code,setCode]=useState(''),[ok,setOk]=useState(false),[msg,setMsg]=useState(''),[reg,setReg]=useState('United States'),[done,setDone]=useState(null);
+ const lines=bag.map(l=>{const p=P.find(x=>x.id===l.id);const u=price(p,l.metal,l.carat);return{...l,p,u}});
+ const sub=lines.reduce((a,l)=>a+l.u*l.qty,0),disc=ok?lines.reduce((a,l)=>a+(l.u<6500?Math.round(l.u*l.qty*.1):0),0):0;
+ const ship=sub>=5000?0:REG[reg],tot=sub-disc+ship;
+ const qty=(k,d)=>setBag(b=>b.map(l=>l.key===k?{...l,qty:l.qty+d}:l).filter(l=>l.qty>0));
+ const apply=()=>{if(code.trim().toUpperCase()==='ATELIER10'){setOk(true);setMsg('ATELIER10 applied to eligible pieces.')}else{setOk(false);setMsg('That code isn’t recognised. Please check and try again.')}};
+ const order=()=>{setDone('MV-'+(20000+Math.floor(Math.random()*79999)));setBag([])};
+ return html`<div class="fixed inset-0 z-50 flex justify-end" style=${{background:'rgba(10,20,17,.6)'}} onClick=${onClose}>
+ <aside class="slide bg-[var(--bg)] w-full max-w-md h-full flex flex-col" role="dialog" aria-label="Shopping bag" onClick=${e=>e.stopPropagation()}>
+  <div class="flex items-center justify-between p-6 border-b border-[var(--bd)]"><h2 class="sf text-3xl">Your Bag</h2><button onClick=${onClose} aria-label="Close bag"><${Ic} n="x"/></button></div>
+  ${done?html`<div class="p-8 text-center my-auto"><span class="gd inline-block"><${Ic} n="check" s=${40}/></span><h3 class="sf text-3xl mt-4">Thank you</h3><p class="st text-sm mt-3">Order <b>${done}</b> is confirmed. Your piece will be inspected at our bench and dispatched fully insured; a confirmation is on its way to your inbox.</p><button class="btn mt-6" onClick=${onClose}>Continue Browsing</button></div>`
+  :lines.length===0?html`<div class="p-8 text-center my-auto st"><p class="sf text-2xl fo">Your bag is empty</p><p class="text-sm mt-2">Inspect a piece and choose your metal, size and engraving.</p><button class="btn mt-6" onClick=${onClose}>Explore Collection</button></div>`
+  :html`<div class="flex-1 overflow-auto p-6 space-y-5">${lines.map(l=>html`<div key=${l.key} class="flex gap-4"><div class="card w-24 h-24 overflow-hidden shrink-0"><${Art} img=${l.p.img} alt=${l.p.name} cat=${l.p.cat} metal=${l.metal}/></div><div class="flex-1 text-sm"><div class="flex justify-between"><p class="sf text-xl leading-tight">${l.p.name}</p><p>${$(l.u*l.qty)}</p></div><p class="st text-xs mt-1">${l.metal}${l.p.cat==='Rings'?' · '+l.carat+' ct':''} · ${l.size}${l.engr?' · “'+l.engr+'”':''}</p>
+  <div class="flex items-center gap-3 mt-2"><button class="bd p-1" onClick=${()=>qty(l.key,-1)} aria-label="Decrease"><${Ic} n="minus" s=${14}/></button><span>${l.qty}</span><button class="bd p-1" onClick=${()=>qty(l.key,1)} aria-label="Increase"><${Ic} n="plus" s=${14}/></button><button class="st text-xs underline ml-auto" onClick=${()=>qty(l.key,-l.qty)}>Remove</button></div></div></div>`)}
+  <div class="pt-2"><p class="lbl mb-2">Promo code</p><div class="flex gap-2"><input class="inp" value=${code} onInput=${e=>setCode(e.target.value)} placeholder="Enter code"/><button class="btn2" onClick=${apply}>Apply</button></div>${msg&&html`<p class="text-xs mt-2" style=${{color:ok?'var(--gold)':'#B3463E'}}>${msg}</p>`}<p class="text-xs st mt-1">Applies to pieces priced under ${$(6500)}.</p></div>
+  <div><p class="lbl mb-2">Insured shipping to</p><select class="inp" value=${reg} onChange=${e=>setReg(e.target.value)}>${Object.keys(REG).map(r=>html`<option key=${r}>${r}</option>`)}</select></div></div>
+  <div class="p-6 border-t border-[var(--bd)] text-sm space-y-1.5"><div class="flex justify-between"><span class="st">Subtotal</span><span>${$(sub)}</span></div>${disc>0&&html`<div class="flex justify-between gd"><span>ATELIER10 (−10%)</span><span>−${$(disc)}</span></div>`}<div class="flex justify-between"><span class="st">Insured shipping</span><span>${ship?$(ship):'Complimentary'}</span></div><div class="flex justify-between sf text-2xl pt-2"><span>Total</span><span>${$(tot)}</span></div><button class="btn w-full mt-3" onClick=${order}>Place Order</button><p class="text-xs st text-center pt-1">Complimentary shipping on orders over ${$(5000)}. Full-value transit insurance included.</p></div>`}
+ </aside></div>`;
+}
+
+function Appt({onClose}){
+ const days=useMemo(()=>{const o=[];let d=new Date();while(o.length<6){d=new Date(d.getTime()+864e5);if(d.getDay()!==0)o.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}return o},[]);
+ const T=[['In-Studio Viewing','See pieces in person with a master jeweller.'],['Video Gemologist Call','Compare stones live, with grading reports on screen.'],['Bespoke Engagement / Gift Design','Design a one-of-a-kind piece from sketch to bench.']];
+ const SL=['10:00','11:30','14:00','16:30'];
+ const [t,setT]=useState(T[0][0]),[d,setD]=useState(days[0]),[s,setS]=useState(SL[0]),[n,setN]=useState(''),[c,setC]=useState(''),[err,setErr]=useState(''),[done,setDone]=useState(false);
+ const go=()=>{if(n.trim().length<2)return setErr('Please enter your name.');if(!/^\S+@\S+\.\S+$|^[+\d][\d\s-]{7,}$/.test(c.trim()))return setErr('Please enter a valid email or phone number.');setErr('');setDone(true)};
+ return html`<div class="fixed inset-0 z-50 flex items-end md:items-center justify-center md:p-8" style=${{background:'rgba(10,20,17,.6)'}} onClick=${onClose}>
+ <div class="fade bg-[var(--bg)] w-full max-w-xl max-h-[92vh] overflow-auto p-6 md:p-9 relative" role="dialog" aria-modal="true" aria-label="Private consultation" onClick=${e=>e.stopPropagation()}>
+ <button class="absolute top-4 right-4" onClick=${onClose} aria-label="Close"><${Ic} n="x"/></button>
+ ${done?html`<div class="text-center py-6"><span class="gd inline-block"><${Ic} n="check" s=${40}/></span><h2 class="sf text-3xl mt-4">Your appointment is confirmed</h2><p class="st text-sm mt-3">${t} · ${d} at ${s}.<br/>A confirmation has been sent to ${c}. Your consultant will greet you by name, ${n.split(' ')[0]}.</p><button class="btn mt-6" onClick=${onClose}>Done</button></div>`
+ :html`<p class="lbl">Private consultation</p><h2 class="sf text-4xl mt-1 mb-5">Book a private viewing</h2>
+ <div class="space-y-2">${T.map(([a,b])=>html`<button key=${a} onClick=${()=>setT(a)} class="bd w-full text-left p-3 transition" style=${{borderColor:t===a?'var(--gold)':'var(--bd)'}}><span class="text-sm font-medium">${a}</span><span class="block text-xs st">${b}</span></button>`)}</div>
+ <p class="lbl mt-5 mb-2">Preferred day</p><div class="flex flex-wrap gap-2">${days.map(x=>html`<button key=${x} class=${'pill '+(d===x?'on':'')} onClick=${()=>setD(x)}>${x}</button>`)}</div>
+ <p class="lbl mt-5 mb-2">Time</p><div class="flex gap-2">${SL.map(x=>html`<button key=${x} class=${'pill '+(s===x?'on':'')} onClick=${()=>setS(x)}>${x}</button>`)}</div>
+ <div class="grid sm:grid-cols-2 gap-3 mt-5"><input class="inp" placeholder="Full name" value=${n} onInput=${e=>setN(e.target.value)}/><input class="inp" placeholder="Email or phone" value=${c} onInput=${e=>setC(e.target.value)}/></div>
+ ${err&&html`<p class="text-xs mt-2" style=${{color:'#B3463E'}}>${err}</p>`}
+ <button class="btn w-full mt-5" onClick=${go}>Confirm Appointment</button></div>`}
+ </div></div>`;
+}
+
+const SZ=[[5,15.7],[6,16.5],[7,17.3],[8,18.2],[9,19.0]];
+function Sizing(){
+ const [circ,setCirc]=useState(54.4);
+ const near=SZ.reduce((a,x)=>Math.abs(x[1]*Math.PI-circ)<Math.abs(a[1]*Math.PI-circ)?x:a);
+ return html`<section id="sizing" class="bgl py-20 px-5"><div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+ <div><p class="lbl gd">Bespoke &amp; Sizing</p><h2 class="sf text-4xl md:text-5xl mt-2">Find your ring size with confidence</h2><p class="st mt-4 text-sm leading-relaxed">Wrap a strip of paper around the base of the finger, mark where it overlaps and measure in millimetres. Or lay a ring you already wear flat and measure its inside diameter. Measure at the end of the day, when fingers are at their largest.</p>
+ <div class="mt-8 bd p-5" style=${{background:'var(--bg)'}}><div class="flex justify-between text-sm"><span class="st">Finger circumference</span><b>${circ.toFixed(1)} mm</b></div><input type="range" min="46" max="62" step="0.1" value=${circ} onInput=${e=>setCirc(+e.target.value)} class="w-full mt-3" style=${{accentColor:'var(--gold)'}} aria-label="Finger circumference in millimetres"/><p class="sf text-3xl mt-3">Your nearest size: <span class="gd">US ${near[0]}</span></p><p class="text-xs st mt-1">Between sizes? Choose the larger one — your first resize is complimentary.</p></div></div>
+ <div><table class="w-full text-sm"><thead><tr class="lbl text-left"><th class="pb-3">US size</th><th>Inner diameter</th><th>Circumference</th></tr></thead><tbody>${SZ.map(([s,d])=>html`<tr key=${s} class="border-t border-[var(--bd)]" style=${{background:s===near[0]?'var(--bg)':'transparent',color:s===near[0]?'var(--gold)':'inherit'}}><td class="py-3 font-medium">US ${s}</td><td>${d.toFixed(1)} mm</td><td>${(d*Math.PI).toFixed(1)} mm</td></tr>`)}</tbody></table>
+ <div class="mt-8 space-y-3 text-sm st"><p class="lbl">Care notes</p><p>• Remove rings before swimming, gardening or heavy lifting.</p><p>• Store pieces separately in the soft pouch provided.</p><p>• Lifetime complimentary ultrasonic cleaning at our studio.</p></div></div></div></section>`;
+}
+
+function App(){
+ const [cat,setCat]=useState('All Pieces'),[fm,setFm]=useState('All Metals'),[q,setQ]=useState(''),[sOpen,setSOpen]=useState(false),[menu,setMenu]=useState(false);
+ const [sel,setSel]=useState(null),[bag,setBag]=useState([]),[bagOpen,setBagOpen]=useState(false),[appt,setAppt]=useState(false);
+ useEffect(()=>{const f=e=>{if(e.key==='Escape'){setSel(null);setBagOpen(false);setAppt(false)}};window.addEventListener('keydown',f);return()=>window.removeEventListener('keydown',f)},[]);
+ const list=useMemo(()=>P.filter(p=>(cat==='All Pieces'||p.cat===cat)&&(fm==='All Metals'||p.metals.includes(fm))&&q.toLowerCase().split(/\s+/).filter(Boolean).every(t=>[p.name,p.mat,p.cat,p.metals.join(' '),p.spec.join(' ')].join(' ').toLowerCase().includes(t))),[cat,fm,q]);
+ const add=(p,metal,size,carat,engr)=>{const key=[p.id,metal,size,carat,engr].join('|');setBag(b=>b.find(l=>l.key===key)?b.map(l=>l.key===key?{...l,qty:l.qty+1}:l):[...b,{key,id:p.id,metal,size,carat,engr,qty:1}]);setSel(null);setBagOpen(true)};
+ const sref=React.useRef(null);const scrollC=()=>{const el=document.getElementById('collections');if(el)el.scrollIntoView({behavior:'smooth'})};useEffect(()=>{if(sOpen&&sref.current)sref.current.focus()},[sOpen]);
+ const count=bag.reduce((a,l)=>a+l.qty,0);
+ const nav=[['Collections','#collections'],['Bespoke & Sizing','#sizing'],['Trust & Craft','#trust'],['Appointments','#appointments']];
+ const TR=[['gem','Certified Origin & Grading','Every stone is graded to GIA / IGI-style standards, with cut, clarity and colour stated plainly. All stones are conflict-free and traceable.'],['shield','Solid Precious Metals Only','True solid 18k yellow, white or rose gold, or platinum, hallmarked. Never thin plating passed off as fine jewellery.'],['truck','Insured Transit & Easy Sizing','Full-value insurance from vault to door, a complimentary first resize and calm 30-day returns.'],['hammer','In-House Master Bench','Hand-finished settings, prong security checks and lifetime complimentary ultrasonic cleaning.']];
+ return html`<div>
+ <div class="bga text-[11px] tracking-wider text-center py-2 px-4 flex flex-wrap justify-center gap-x-6 gap-y-1"><span>Conflict-Free Certified Stones</span><span class="hidden sm:inline">|</span><span>Insured Doorstep Delivery &amp; 30-Day Returns</span><span class="hidden md:inline">|</span><span class="hidden md:inline">Hallmarked Precious Metals</span></div>
+ <header class="sticky top-0 z-40 border-b border-[var(--bd)]" style=${{background:'color-mix(in srgb,var(--bg) 92%,transparent)',backdropFilter:'blur(10px)'}}>
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between"><a href="#top" class="sf text-2xl tracking-[.25em] font-medium">MAISON VERDANT</a>
+  <nav class="hidden md:flex gap-8 text-sm">${nav.map(([a,h])=>html`<a key=${a} href=${h} class="hover:text-[var(--gold)] transition">${a}</a>`)}</nav>
+  <div class="flex items-center gap-4"><button aria-label="Search" onClick=${()=>{setSOpen(!sOpen)}}><${Ic} n="search"/></button><button class="relative" aria-label="Open bag" onClick=${()=>setBagOpen(true)}><${Ic} n="bag"/>${count>0&&html`<span class="absolute -top-2 -right-2 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-semibold" style=${{background:'var(--gold)',color:'#132620'}}>${count}</span>`}</button><button class="md:hidden" aria-label="Menu" onClick=${()=>setMenu(!menu)}><${Ic} n="menu"/></button></div></div>
+  ${menu&&html`<div class="md:hidden px-5 pb-4 flex flex-col gap-3 text-sm">${nav.map(([a,h])=>html`<a key=${a} href=${h} onClick=${()=>setMenu(false)}>${a}</a>`)}</div>`}
+  ${sOpen&&html`<div class="max-w-6xl mx-auto px-5 pb-4 fade"><div class="flex gap-2"><input ref=${sref} class="inp" placeholder="Search — try “emerald”, “studs” or “platinum”" value=${q} onInput=${e=>{setQ(e.target.value);if(e.target.value.length===1)scrollC()}} onKeyDown=${e=>{if(e.key==='Enter')scrollC()}}/>${q&&html`<button class="btn2" onClick=${()=>setQ('')}>Clear</button>`}</div><div class="flex flex-wrap gap-2 mt-3">${['Emerald','Diamond','Sapphire','Pearl','Studs','Platinum'].map(x=>html`<button key=${x} class="pill" onClick=${()=>{setQ(x);scrollC()}}>${x}</button>`)}</div>${q&&html`<p class="text-xs st mt-3">${list.length} piece${list.length===1?'':'s'} found</p>`}</div>`}
+ </header>
+ <main id="top">
+ <section class="max-w-6xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+  <div><p class="lbl gd">Fine Jewellery · Est. 1962</p><h1 class="sf text-5xl md:text-7xl leading-[1.02] mt-4">Heirloom craft, set with <em>quiet intention</em></h1><p class="st mt-6 max-w-md leading-relaxed">Ethically sourced stones, solid precious metals and transparent grading — made by hand at our own bench and delivered fully insured.</p>
+  <div class="flex flex-wrap gap-3 mt-8"><a href="#collections" class="btn">Explore Fine Collection</a><button class="btn2" onClick=${()=>setAppt(true)}>Book Private Viewing</button></div></div>
+  <div class="card aspect-square overflow-hidden"><${Art} img=${HERO_IMG} alt="Maison Verdant heirloom diamond solitaire ring" cat="Rings" metal="18k Yellow Gold"/></div></section>
+ <section id="trust" class="max-w-6xl mx-auto px-5 pb-20"><p class="lbl gd">Why clients trust us</p><h2 class="sf text-4xl md:text-5xl mt-2 mb-10">What matters most, stated plainly</h2><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">${TR.map(([i,t,d])=>html`<div key=${t} class="bgl p-6"><span class="gd"><${Ic} n=${i} s=${28}/></span><h3 class="sf text-2xl mt-4 leading-tight">${t}</h3><p class="st text-sm mt-2 leading-relaxed">${d}</p></div>`)}</div></section>
+ <section id="collections" class="max-w-6xl mx-auto px-5 pb-24"><p class="lbl gd">The Collection</p><h2 class="sf text-4xl md:text-5xl mt-2 mb-8">Fine pieces, made to be worn daily</h2>
+  ${q&&html`<p class="text-sm st mb-4">Showing ${list.length} result${list.length===1?'':'s'} for “${q}” <button class="underline gd" onClick=${()=>setQ('')}>Clear</button></p>`}<div class="flex flex-wrap gap-2 mb-3">${['All Pieces','Rings','Necklaces','Earrings','Bracelets'].map(c=>html`<button key=${c} class=${'pill '+(cat===c?'on':'')} onClick=${()=>setCat(c)}>${c}</button>`)}</div>
+  <div class="flex flex-wrap gap-2 mb-10">${['All Metals',...ALL].map(c=>html`<button key=${c} class=${'pill '+(fm===c?'on':'')} onClick=${()=>setFm(c)}>${c}</button>`)}</div>
+  ${list.length===0?html`<div class="text-center st py-16"><p class="sf text-2xl fo">No pieces match those filters</p><button class="btn2 mt-5" onClick=${()=>{setCat('All Pieces');setFm('All Metals');setQ('')}}>Clear Filters</button></div>`
+  :html`<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">${list.map(p=>html`<${Card} key=${p.id+fm} p=${p} fm=${fm} onOpen=${(p,m)=>setSel({p,m})}/>`)}</div>`}</section>
+ <${Sizing}/>
+ <section class="max-w-6xl mx-auto px-5 pb-24"><p class="lbl gd">Inside the atelier</p><h2 class="sf text-4xl md:text-5xl mt-2 mb-10">Made slowly, by hand, in view</h2><div class="grid md:grid-cols-3 gap-5">${[['Rings',ATELIER_IMGS[0],'Hand-set at the bench','Each stone is seated and prong-checked by a master setter.','a1'],['Necklaces',ATELIER_IMGS[1],'Graded and documented','Every diamond carries its report; every metal its hallmark.','a2'],['Earrings',ATELIER_IMGS[2],'Finished to wear daily','Polished, tested and ultrasonically cleaned before it leaves us.','a3']].map(([c,im,t,d,i])=>html`<figure key=${i}><div class="card aspect-[4/5] overflow-hidden"><${Art} img=${im} alt=${t} cat=${c} metal="18k Yellow Gold"/></div><figcaption class="pt-3"><h3 class="sf text-2xl">${t}</h3><p class="st text-sm">${d}</p></figcaption></figure>`)}</div></section>
+ <section id="appointments" class="bga py-20 px-5"><div class="max-w-6xl mx-auto"><p class="lbl" style=${{color:'var(--gold)'}}>Appointments</p><h2 class="sf text-4xl md:text-5xl mt-2 max-w-xl">Take your time. We’ll be here.</h2><div class="grid md:grid-cols-3 gap-6 mt-10 text-sm">${[['In-Studio Viewing','Try pieces on with a master jeweller, unhurried and private.'],['Video Gemologist Call','Compare stones live and walk through grading reports together.'],['Bespoke Engagement / Gift Design','From first sketch to finished piece, designed around your story.']].map(([a,b])=>html`<div key=${a} class="p-6" style=${{border:'1px solid rgba(250,248,245,.18)'}}><h3 class="sf text-2xl">${a}</h3><p class="mt-2 opacity-70">${b}</p></div>`)}</div><button class="btn mt-10" onClick=${()=>setAppt(true)}>Book an Appointment</button></div></section>
+ </main>
+ <footer class="max-w-6xl mx-auto px-5 py-10 text-xs st flex flex-wrap justify-between gap-3"><span class="sf text-lg tracking-[.25em] fo">MAISON VERDANT</span><span>Hallmarked solid precious metals · Conflict-free certified stones · Lifetime cleaning</span><a href="#top" class="underline">Back to top</a></footer>
+ ${sel&&html`<${Detail} key=${sel.p.id} p=${sel.p} m0=${sel.m} onClose=${()=>setSel(null)} onAdd=${add}/>`}
+ ${bagOpen&&html`<${Bag} bag=${bag} setBag=${setBag} onClose=${()=>setBagOpen(false)}/>`}
+ ${appt&&html`<${Appt} onClose=${()=>setAppt(false)}/>`}
+ </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
